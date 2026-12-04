@@ -1,0 +1,42 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "ProductoGrpc.GrpcServicio";
+
+package producto;
+
+// El servicio: define QUÉ operaciones se pueden llamar
+service ProductoGrpc {
+  rpc Listar (VacioRequest) returns (ListaProductosReply);
+  rpc ObtenerPorId (ProductoIdRequest) returns (ProductoReply);
+  rpc Insertar (CrearProductoRequest) returns (ResultadoReply);
+  rpc Actualizar (ProductoReply) returns (ResultadoReply);
+  rpc Eliminar (ProductoIdRequest) returns (ResultadoReply);
+}
+
+// Los mensajes: definen la ESTRUCTURA de los datos que viajan
+message VacioRequest { }
+
+message ProductoIdRequest {
+  int32 id = 1;
+}
+
+message CrearProductoRequest {
+  string nombre = 1;
+  double precio = 2;
+}
+
+message ProductoReply {
+  int32 id = 1;
+  string nombre = 2;
+  double precio = 3;
+}
+
+message ListaProductosReply {
+  repeated ProductoReply productos = 1;
+}
+
+message ResultadoReply {
+  bool exito = 1;
+  string mensaje = 2;
+}
+

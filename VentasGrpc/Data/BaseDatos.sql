@@ -1,0 +1,16 @@
+CREATE DATABASE VentasBD;
+GO
+
+USE VentasBD;
+GO
+
+CREATE TABLE dbo.Ventas (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    ProductoId INT NOT NULL,
+    NombreProducto NVARCHAR(100) NOT NULL,
+    Cantidad INT NOT NULL,
+    PrecioUnitario DECIMAL(10, 2) NOT NULL,
+    Total DECIMAL(10, 2) NOT NULL,
+    Fecha DATETIME NOT NULL DEFAULT GETDATE()
+);
+GO

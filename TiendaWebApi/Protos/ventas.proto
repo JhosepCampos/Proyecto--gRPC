@@ -1,0 +1,39 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "VentasGrpc.GrpcServicio";
+
+package ventas;
+
+service VentasGrpc {
+  rpc RegistrarVenta (CrearVentaRequest) returns (VentaResultadoReply);
+  rpc ListarVentas (VacioVentaRequest) returns (ListaVentasReply);
+}
+
+message VacioVentaRequest { }
+
+message CrearVentaRequest {
+  int32 producto_id = 1;
+  string nombre_producto = 2;
+  int32 cantidad = 3;
+  double precio_unitario = 4;
+}
+
+message VentaReply {
+  int32 id = 1;
+  int32 producto_id = 2;
+  string nombre_producto = 3;
+  int32 cantidad = 4;
+  double precio_unitario = 5;
+  double total = 6;
+  string fecha = 7;
+}
+
+message ListaVentasReply {
+  repeated VentaReply ventas = 1;
+}
+
+message VentaResultadoReply {
+  bool exito = 1;
+  string mensaje = 2;
+  double total_pagado = 3;
+}
